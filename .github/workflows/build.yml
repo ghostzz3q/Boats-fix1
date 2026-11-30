@@ -7,9 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack boats-fix.zip
+      - name: Unpack zip
         run: |
-          if [ -f boats-fix.zip ]; then unzip -oq boats-fix.zip; fi
+          find . -maxdepth 1 -name '*.zip' -exec unzip -oq {} \;
+          ls -la
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
